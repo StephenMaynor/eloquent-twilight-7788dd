@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+/* NCISCC 2026 Redesign — Senior-Friendly, Modern Nonprofit
+   Deep Turquoise, Warm Terracotta, Muted Gold on Soft Cream
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Primary: Deep Turquoise #0F5C63 → hsl(185, 73%, 22%) */
+    --primary: 185 73% 22%;
+    --primary-foreground: 40 30% 96%;
+
+    /* Background: Soft Cream #F6F1E8 → hsl(36, 44%, 94%) */
+    --background: 36 44% 94%;
+    /* Text: Charcoal #2B2B2B → hsl(0, 0%, 17%) */
+    --foreground: 0 0% 17%;
+
+    /* Card: White */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 17%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 17%;
+
+    /* Secondary: Warm Terracotta #B55239 → hsl(14, 52%, 47%) */
+    --secondary: 14 52% 47%;
+    --secondary-foreground: 40 30% 96%;
+
+    /* Muted */
+    --muted: 36 30% 90%;
+    --muted-foreground: 0 0% 35%;
+
+    /* Accent: Muted Gold #C8A951 → hsl(43, 50%, 55%) */
+    --accent: 43 50% 55%;
+    --accent-foreground: 0 0% 12%;
+
+    /* Destructive */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border and input */
+    --border: 36 25% 85%;
+    --input: 36 25% 85%;
+    --ring: 185 73% 22%;
+
+    --radius: 0.75rem;
+
+    /* Custom theme colors */
+    --earth-brown: 20 37% 25%;
+    --clay: 14 52% 47%;
+    --sand: 36 44% 94%;
+    --turquoise: 185 73% 22%;
+    --turquoise-light: 185 50% 35%;
+    --deep-red: 14 52% 40%;
+    --gold: 43 50% 55%;
+    --warm-brown: 20 37% 25%;
+    --sage: 140 20% 35%;
+    --deep-forest: 150 30% 20%;
+    --terracotta: 14 52% 47%;
+    --terracotta-dark: 14 52% 38%;
+    --charcoal: 0 0% 17%;
+    --cream: 36 44% 94%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(185 73% 18%) 0%, hsl(185 60% 25%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(185 73% 22%) 0%, hsl(185 50% 35%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(36 44% 94%) 0%, hsl(36 35% 91%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 50% 55%) 0%, hsl(43 45% 62%) 100%);
+    --gradient-terracotta: linear-gradient(135deg, hsl(14 52% 47%) 0%, hsl(14 45% 55%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 24px -4px hsl(0 0% 17% / 0.08);
+    --shadow-elevated: 0 8px 32px -8px hsl(0 0% 17% / 0.14);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 17%;
+    --sidebar-foreground: 40 30% 96%;
+    --sidebar-primary: 185 73% 22%;
+    --sidebar-primary-foreground: 40 30% 96%;
+    --sidebar-accent: 0 0% 22%;
+    --sidebar-accent-foreground: 40 30% 96%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 185 73% 22%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 14%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 14%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 185 60% 40%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 14 45% 50%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 43 45% 55%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 185 60% 40%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 185 60% 40%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 185 60% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .geometric-divider {
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      hsl(var(--primary)) 0px,
+      hsl(var(--primary)) 24px,
+      hsl(var(--accent)) 24px,
+      hsl(var(--accent)) 48px,
+      hsl(var(--secondary)) 48px,
+      hsl(var(--secondary)) 72px,
+      transparent 72px,
+      transparent 80px
+    );
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pattern-native {
+    background-image:
+      linear-gradient(45deg, transparent 45%, hsl(var(--border)) 45%, hsl(var(--border)) 55%, transparent 55%),
+      linear-gradient(-45deg, transparent 45%, hsl(var(--border)) 45%, hsl(var(--border)) 55%, transparent 55%);
+    background-size: 20px 20px;
+  }
+}

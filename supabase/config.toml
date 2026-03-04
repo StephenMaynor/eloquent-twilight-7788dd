@@ -1,0 +1,10 @@
+project_id = "jqgewwjjdbziodvheujb"
+
+[functions.create-donation-checkout]
+verify_jwt = false
+
+[functions.create-registration-checkout]
+verify_jwt = false
+
+[functions.verify-registration-payment]
+verify_jwt = false
